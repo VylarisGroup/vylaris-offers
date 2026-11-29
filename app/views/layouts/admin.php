@@ -89,6 +89,11 @@ $brandLogo = Brand::logoUrl();
       <a href="<?= e(url('admin/customers/new')) ?>" class="dropdown-item" role="menuitem"><i class="bx bx-user-plus"></i>Neuer Kunde</a>
     </div>
   </div>
+  <div class="px-4 pb-1">
+    <button type="button" class="flex w-full items-center gap-2.5 rounded-xl bg-slate-100/80 px-3 py-2 text-left text-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-700" data-palette-open aria-label="Suche und Befehle öffnen">
+      <i class="bx bx-search text-lg"></i><span class="flex-1">Suchen …</span><kbd class="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400 ring-1 ring-slate-200">Strg K</kbd>
+    </button>
+  </div>
   <nav class="flex-1 overflow-y-auto px-3 pb-4" aria-label="Hauptnavigation" data-nav>
     <div class="space-y-0.5 pt-2">
       <a href="<?= e(url('admin')) ?>" class="nav-link<?= $active('/admin', true) ?>"><i class="bx bx-grid-alt"></i><span class="flex-1">Dashboard</span></a>
@@ -143,6 +148,7 @@ $brandLogo = Brand::logoUrl();
   <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md lg:hidden">
     <button type="button" class="btn btn-ghost btn-icon" data-sidebar-open aria-label="Menü öffnen"><i class="bx bx-menu text-2xl"></i></button>
     <p class="flex-1 truncate text-sm font-semibold text-slate-900"><?= e($title ?? $siteName) ?></p>
+    <button type="button" class="btn btn-ghost btn-icon" data-palette-open aria-label="Suchen"><i class="bx bx-search text-xl"></i></button>
     <a href="<?= e(url('admin/offers/new')) ?>" class="btn btn-primary btn-icon" data-tip="Neue Offerte" aria-label="Neue Offerte"><i class="bx bx-plus text-xl"></i></a>
   </header>
   <main id="main" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
@@ -154,6 +160,7 @@ $brandLogo = Brand::logoUrl();
 <?php include APP_DIR . '/views/partials/confirm-modal.php'; ?>
 <?php if (empty($noChangelog)) include APP_DIR . '/views/partials/changelog-modal.php'; ?>
 <script src="<?= e(asset('js/app.js')) ?>" defer></script>
+<?php if ($me): ?><script src="<?= e(asset('js/palette.js')) ?>" data-search-url="<?= e(url('admin/search')) ?>" data-base="<?= e(url('')) ?>" data-admin="<?= $isAdmin ? '1' : '0' ?>" defer></script><?php endif; ?>
 <?php if (Pwa::enabled()): ?><script src="<?= e(asset('js/pwa.js')) ?>" defer></script><?php endif; ?>
 <?php if (!empty($scripts)) foreach ((array) $scripts as $s): ?><script src="<?= e(asset($s)) ?>" defer></script><?php endforeach; ?>
 <script src="<?= e(asset('js/wizard.js')) ?>" defer></script>

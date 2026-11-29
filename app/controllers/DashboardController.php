@@ -62,7 +62,8 @@ final class DashboardController
              ORDER BY h.created_at DESC, h.id DESC LIMIT 10"
         );
 
-        view('admin/dashboard', compact('user', 'stats', 'months', 'openOffers', 'activeOrders', 'activity'));
+        $todos = TodoService::items();
+        view('admin/dashboard', compact('user', 'stats', 'months', 'openOffers', 'activeOrders', 'activity', 'todos'));
     }
 
     public static function monthName(int $m): string

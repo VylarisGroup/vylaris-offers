@@ -216,6 +216,8 @@ $r->post('/admin/settings/branding', [SettingsController::class, 'branding']);
 $r->post('/admin/settings/test-mail', [SettingsController::class, 'testMail']);
 $r->get('/admin/mail-log', [SettingsController::class, 'mailLog']);
 $r->get('/admin/audit', [AuditController::class, 'index']);
+$r->get('/admin/export/{type}', [ListExportController::class, 'export']);
+$r->get('/admin/search', [SearchController::class, 'query']);
 $r->get('/admin/ai', [AiController::class, 'index']);
 $r->post('/admin/ai', [AiController::class, 'save']);
 $r->post('/admin/ai/import-url', [AiController::class, 'importUrl']);

@@ -30,6 +30,31 @@ $kpis = [
   <?php endforeach; ?>
 </div>
 
+<?php
+$tones = ['rose' => 'bg-rose-50 text-rose-600', 'amber' => 'bg-amber-50 text-amber-600', 'sky' => 'bg-sky-50 text-sky-600', 'brand' => 'bg-brand-50 text-brand-600', 'slate' => 'bg-slate-100 text-slate-500'];
+?>
+<section class="reveal card mt-6" aria-labelledby="todo-title">
+  <div class="card-header"><h2 class="card-title" id="todo-title"><i class="bx bx-check-square"></i>Heute zu tun</h2>
+    <?php if ($todos): ?><span class="badge badge-slate"><?= count($todos) ?> <?= count($todos) === 1 ? 'Punkt' : 'Punkte' ?></span><?php endif; ?></div>
+  <?php if ($todos): ?>
+  <ul class="grid divide-y divide-slate-100 md:grid-cols-2 md:divide-y-0">
+    <?php foreach ($todos as $t): ?>
+    <li class="md:border-b md:border-slate-100">
+      <a href="<?= e(url($t['href'])) ?>" class="flex items-center gap-3.5 px-5 py-3.5 transition hover:bg-slate-50 sm:px-6">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl text-xl <?= $tones[$t['tone']] ?? $tones['slate'] ?>"><i class="bx <?= e($t['icon']) ?>"></i></span>
+        <span class="min-w-0 flex-1"><span class="block text-sm font-medium text-slate-900"><?= e($t['label']) ?></span><span class="block truncate text-xs text-slate-500"><?= e($t['detail']) ?></span></span>
+        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-sm font-semibold text-slate-700 tabular"><?= (int) $t['count'] ?></span>
+        <i class="bx bx-chevron-right text-xl text-slate-300"></i>
+      </a>
+    </li>
+    <?php endforeach; ?>
+  </ul>
+  <?php else: ?>
+  <div class="flex items-center gap-3.5 px-5 py-5 sm:px-6"><span class="grid size-10 place-items-center rounded-xl bg-emerald-50 text-xl text-emerald-600"><i class="bx bx-check-circle"></i></span>
+    <p class="text-sm text-slate-600"><span class="font-medium text-slate-900">Alles erledigt.</span> Aktuell gibt es nichts, was Ihre Aufmerksamkeit braucht.</p></div>
+  <?php endif; ?>
+</section>
+
 <div class="mt-6 grid gap-6 xl:grid-cols-3">
   <!-- Diagramm -->
   <section class="reveal card xl:col-span-2">

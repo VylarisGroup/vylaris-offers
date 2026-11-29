@@ -297,5 +297,17 @@ $eq('UrlImporter: Logo ausgefiltert', in_array('https://shop.ch/i/logo.png', $pg
 $eq('UrlImporter: Text ohne Navigation/Skript', $pg['text'], 'Inhalt');
 $eq('Einstellung ai_api_key verschlüsselt', (bool) preg_match('/ENCRYPTED = \\[[^\\]]*ai_api_key/', (string) file_get_contents(APP_DIR . '/lib/Settings.php')), true);
 
+// Komfortfunktionen (ab 2.3.0)
+$idx = (string) file_get_contents(APP_ROOT . '/index.php');
+$eq('Route: globale Suche', str_contains($idx, "'/admin/search'"), true);
+$eq('Route: Listen-Export', str_contains($idx, "'/admin/export/{type}'"), true);
+$pal = (string) file_get_contents(APP_ROOT . '/assets/js/palette.js');
+$eq('Befehlspalette: Strg+K und Hilfe', str_contains($pal, "toLowerCase() === 'k'") && str_contains($pal, 'Tastaturkürzel'), true);
+$drf = (string) file_get_contents(APP_ROOT . '/assets/js/draft.js');
+$eq('Entwurf: Passwörter und CSRF nie gesichert', str_contains($drf, "'password'") && str_contains($drf, "startsWith('_')"), true);
+$eq('Entwurf: Offerten-Editor eingebunden', str_contains((string) file_get_contents(APP_ROOT . '/app/views/admin/offers/form.php'), 'data-draft='), true);
+$eq('TodoService vorhanden', method_exists('TodoService', 'items'), true);
+$eq('Listen-Export: Kunden nur Admin', str_contains((string) file_get_contents(APP_ROOT . '/app/controllers/ListExportController.php'), "'customers' ? Auth::requireAdmin()"), true);
+
 echo "\n$pass bestanden, $fail fehlgeschlagen\n";
 exit($fail ? 1 : 0);

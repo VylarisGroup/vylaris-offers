@@ -2,6 +2,7 @@
 $isNew = empty($customer['id']);
 $title = $isNew ? 'Neuer Kunde' : 'Kunde bearbeiten';
 $subtitle = $isNew ? 'Erfassen Sie Stammdaten und Adresse.' : e(customer_name($customer)) . ' · ' . e($customer['customer_no']);
+$scripts = ['js/draft.js'];
 $back = $isNew ? ['admin/customers', 'Kunden'] : ['admin/customers/' . $customer['id'], 'Zurück zum Kunden'];
 include APP_DIR . '/views/partials/page-header.php';
 $v = static fn(string $k) => e($customer[$k] ?? '');
@@ -11,7 +12,7 @@ $cls = static fn(string $k) => isset($errors[$k]) ? ' input-error' : '';
 <?php if ($errors): ?>
   <div class="reveal mb-6 flex gap-3 rounded-2xl bg-rose-50 p-4 text-sm text-rose-800 ring-1 ring-rose-200" role="alert"><i class="bx bx-error-circle text-xl"></i><div><p class="font-semibold">Bitte prüfen Sie die Eingaben.</p><p><?= count($errors) ?> Feld(er) benötigen Ihre Aufmerksamkeit.</p></div></div>
 <?php endif; ?>
-<form method="post" action="<?= e(url($isNew ? 'admin/customers' : 'admin/customers/' . $customer['id'])) ?>" class="grid gap-6 lg:grid-cols-3" data-wizard<?= ($_POST['_wizard'] ?? '') === '1' ? ' data-wizard-start="1"' : '' ?> data-wizard-order="contact,address,details,summary" novalidate>
+<form method="post" action="<?= e(url($isNew ? 'admin/customers' : 'admin/customers/' . $customer['id'])) ?>" class="grid gap-6 lg:grid-cols-3" data-draft="customer-<?= $isNew ? 'new' : (int) $customer['id'] ?>"<?= $_POST ? ' data-draft-posted' : '' ?> data-wizard<?= ($_POST['_wizard'] ?? '') === '1' ? ' data-wizard-start="1"' : '' ?> data-wizard-order="contact,address,details,summary" novalidate>
   <?= csrf_field() ?>
   <div class="space-y-6 lg:col-span-2">
     <section class="reveal card" data-step="contact" data-step-title="Kontakt" data-step-icon="bx-id-card">

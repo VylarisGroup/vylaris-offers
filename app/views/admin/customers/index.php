@@ -1,7 +1,7 @@
 <?php
 $title = 'Kunden';
 $subtitle = count($customers) . ' Kunden' . ($q !== '' ? ' gefunden' : '');
-$actions = '<a href="' . e(url('admin/customers/new')) . '" class="btn btn-primary"><i class="bx bx-user-plus"></i>Neuer Kunde</a>';
+$actions = ListExportController::button('customers', '', $q) . '<a href="' . e(url('admin/customers/new')) . '" class="btn btn-primary"><i class="bx bx-user-plus"></i>Neuer Kunde</a>';
 include APP_DIR . '/views/partials/page-header.php';
 ?>
 <div class="reveal card overflow-hidden">

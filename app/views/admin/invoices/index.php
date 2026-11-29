@@ -1,6 +1,7 @@
 <?php
 $title = 'Rechnungen';
 $subtitle = 'Rechnungen entstehen aus Aufträgen. Offen insgesamt: <strong class="text-slate-700">' . e(money($sums['open_sum'])) . '</strong>';
+$actions = ListExportController::button('invoices', $status, $q);
 include APP_DIR . '/views/partials/page-header.php';
 $filters = ['' => 'Alle', 'draft' => 'Entwürfe', 'sent' => 'Offen', 'overdue' => 'Überfällig', 'paid' => 'Bezahlt', 'cancelled' => 'Storniert'];
 ?>

@@ -1,7 +1,7 @@
 <?php
 $title = 'Offerten';
 $subtitle = 'Offerten sind nach dem Erstellen unveränderlich. Änderungen erfolgen über eine neue Offerte auf Basis der alten.';
-$actions = '<a href="' . e(url('admin/offers/new')) . '" class="btn btn-primary"><i class="bx bx-plus"></i>Neue Offerte</a>';
+$actions = ListExportController::button('offers', $status, $q) . '<a href="' . e(url('admin/offers/new')) . '" class="btn btn-primary"><i class="bx bx-plus"></i>Neue Offerte</a>';
 include APP_DIR . '/views/partials/page-header.php';
 $filters = ['' => 'Alle'] + array_map(static fn($s) => $s[0], Status::OFFER);
 ?>

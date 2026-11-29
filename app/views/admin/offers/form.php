@@ -5,7 +5,7 @@ $subtitle = $copyOf ? 'Kopie von ' . e($copyOf['number']) . ' – Kunde und Posi
     ? 'Die bisherige Offerte ' . e($from['number']) . ($from['status'] === 'open' ? ' wird beim Speichern als <strong>ersetzt</strong> markiert.' : ' bleibt unverändert.')
     : 'Positionen erfassen, Rabatte und Steuern werden automatisch berechnet.');
 $back = $copyOf ? ['admin/offers/' . $copyOf['id'], 'Zurück zu ' . $copyOf['number']] : ($from ? ['admin/offers/' . $from['id'], 'Zurück zu ' . $from['number']] : ['admin/offers', 'Offerten']);
-$scripts = ['js/offer-editor.js'];
+$scripts = ['js/offer-editor.js', 'js/draft.js'];
 include APP_DIR . '/views/partials/page-header.php';
 
 $f = static fn(string $k, $d = '') => $form[$k] ?? $d;
@@ -37,7 +37,7 @@ $editorConfig = [
   </div>
 <?php endif; ?>
 
-<form method="post" action="<?= e(url('admin/offers')) ?>" id="offer-form" class="grid gap-6 xl:grid-cols-3" data-wizard<?= ($_POST['_wizard'] ?? '') === '1' ? ' data-wizard-start="1"' : '' ?> data-wizard-order="customer,items,terms,delivery,texts,summary" data-editor="<?= json_attr($editorConfig) ?>" novalidate>
+<form method="post" action="<?= e(url('admin/offers')) ?>" id="offer-form" class="grid gap-6 xl:grid-cols-3" data-draft="offer-<?= (int) ($from['id'] ?? 0) ?><?= $copyOf ? 'c' : '' ?>"<?= $_POST ? ' data-draft-posted' : '' ?> data-wizard<?= ($_POST['_wizard'] ?? '') === '1' ? ' data-wizard-start="1"' : '' ?> data-wizard-order="customer,items,terms,delivery,texts,summary" data-editor="<?= json_attr($editorConfig) ?>" novalidate>
   <?= csrf_field() ?>
   <?php if ($from): ?><input type="hidden" name="parent_id" value="<?= (int) $from['id'] ?>"><?php endif; ?>
   <?php if (!empty($form['inquiry_id']) && ($inqRow = DB::one('SELECT * FROM inquiries WHERE id = ?', [(int) $form['inquiry_id']]))): ?>

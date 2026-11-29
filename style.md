@@ -264,6 +264,12 @@ Dynamische Positionen (hinzufügen, löschen, Vorlagen einfügen), **Live-Berech
 
 **KI-Import:** «Aus Link» (Knopf mit `bx-bot`) öffnet ein kleines Modal mit Adressfeld; während der Anfrage zeigt der Knopf einen Spinner («KI liest die Seite …»), Fehler erscheinen rot unter dem Feld, Hinweise (z. B. «Preis bitte prüfen») als Info-Toasts. Ein ins Titelfeld eingefügter Link füllt die Zeile direkt.
 
+**Befehlspalette (`palette.js`):** Overlay mit Suchfeld oben, Gruppen («Kunden», «Offerten» …, «Befehle», «Zuletzt besucht») als Liste mit 32-px-Icon-Kachel, Titel und Untertitel; die aktive Zeile ist `bg-brand-50` mit `ring-brand-100` (keine Klick-Animation). Fusszeile mit Tastenhinweisen (`kbd`). Tastenkürzel werden in `kbd` mit `bg-slate-100` dargestellt.
+
+**Entwurfs-Hinweis (`draft.js`):** Amber-Leiste (`bg-amber-50`, `ring-amber-200`) über dem Formular mit «Wiederherstellen» und «Verwerfen».
+
+**«Heute zu tun» (Dashboard):** Karte mit zweispaltiger Liste; je Zeile eine 40-px-Icon-Kachel in der Tonfarbe (rose = dringend, amber = bald, sky = Hinweis, brand = neu, slate = ruhig), Titel, Detailzeile und Zähler-Pille. Ohne offene Punkte erscheint «Alles erledigt» mit grünem Haken.
+
 ### `assets/js/website-builder.js`
 Formularbasierter Editor für die Startseite: Blöcke hinzufügen/sortieren/duplizieren/ausblenden, Entwurf automatisch speichern, Live-Vorschau in einem `iframe` (Scrollposition bleibt beim Neuladen), Geräteumschalter (Desktop 100 % / Smartphone 390 px).
 

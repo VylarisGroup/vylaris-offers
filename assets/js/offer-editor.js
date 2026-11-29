@@ -513,6 +513,11 @@
 
   /* ------------------------------------------------ Start */
   list.innerHTML = '';
+  form.addEventListener('draft:items', (e) => {
+    $$('[data-row]', list).forEach((r) => r.remove());
+    (e.detail.length ? e.detail : [{}]).forEach((it) => addRow(it, null, false));
+    renumber(); recalc();
+  });
   (cfg.items.length ? cfg.items : [{}]).forEach((it) => addRow(it, null, false));
   const unitList = document.createElement('datalist');
   unitList.id = 'unit-list';

@@ -1,6 +1,7 @@
 <?php
 $title = 'Aufträge';
 $subtitle = 'Aufträge entstehen automatisch, sobald ein Kunde eine Offerte annimmt.';
+$actions = ListExportController::button('orders', $status, $q);
 include APP_DIR . '/views/partials/page-header.php';
 $filters = ['active' => 'In Arbeit', '' => 'Alle'] + array_map(static fn($s) => $s[0], Status::ORDER);
 $filters['fulfilled'] = 'Geliefert';

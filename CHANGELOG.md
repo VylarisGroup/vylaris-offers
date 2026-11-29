@@ -2,6 +2,18 @@
 
 Format: pro Version ein Abschnitt `## <Version> – <Datum>` mit Unterabschnitten `### Neu`, `### Verbessert`, `### Behoben`, `### Hinweis`. Einträge sind Aufzählungspunkte; `**fett**` und `` `Code` `` sind erlaubt. Die neueste Version steht oben. Der Inhalt wird Mitarbeitenden beim ersten Anmelden nach einem Update angezeigt.
 
+## 2.3.0 – 2026-11-29
+
+### Neu
+- **Suche und Befehle (Strg+K):** Eine globale Suche über Kunden, Offerten, Aufträge und Rechnungen, dazu Schnellbefehle (neue Offerte, Berichte, Einstellungen …). Öffnen mit «Strg K» (Mac: «⌘ K»), mit «/» oder über das Suchfeld in der Seitenleiste. Ohne Eingabe zeigt sie die zuletzt besuchten Seiten.
+- **Tastaturkürzel:** «N» neue Offerte, «G» dann «D/O/A/R/K» für Dashboard, Offerten, Aufträge, Rechnungen, Kunden, «Strg S» speichert das Formular, «?» zeigt die Übersicht.
+- **Entwürfe:** Offerten- und Kundenformulare werden lokal im Browser zwischengespeichert. Nach einem versehentlichen Schliessen bietet das Formular «Wiederherstellen» an. Der Browser warnt ausserdem vor dem Verlassen mit ungespeicherten Änderungen.
+- **Heute zu tun:** Das Dashboard zeigt, was Aufmerksamkeit braucht: überfällige Rechnungen, bald ablaufende Offerten, geöffnete Offerten ohne Antwort, neue Aufträge, ungelesene Nachrichten, neue Anfragen und Rechnungsentwürfe, jeweils mit Direktlink.
+- **CSV-Export der Listen:** Offerten, Aufträge, Rechnungen und Kunden lassen sich mit den aktuellen Filtern und der Suche als CSV (Excel) herunterladen. Der Kunden-Export ist Administratoren vorbehalten; jeder Export steht im Aktivitätsprotokoll.
+
+### Hinweis
+- Keine Schema-Änderung. Entwürfe liegen nur im Browser des jeweiligen Benutzers und werden nach 14 Tagen verworfen.
+
 ## 2.2.3 – 2026-11-06
 
 ### Verbessert
